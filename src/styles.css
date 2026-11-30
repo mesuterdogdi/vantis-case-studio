@@ -362,35 +362,3 @@
     transform: none;
   }
 }
-
-/* Product blue is a supporting detail; lime remains the main brand accent. */
-.home-artwork-fade {
-  background:
-    linear-gradient(to bottom, var(--background), transparent 12rem),
-    radial-gradient(ellipse at 95% 65%,
-      color-mix(in oklab, var(--case-blue) 16%, transparent), transparent 55%);
-}
-
-.site-header nav a[aria-current="page"] {
-  background-color: color-mix(in oklab, var(--case-blue) 24%, var(--secondary));
-  color: var(--foreground);
-  box-shadow: inset 0 -2px 0 var(--case-blue);
-}
-
-.motion-feature:nth-child(2) > div:first-child {
-  background-color: var(--case-blue);
-}
-
-.motion-feature:nth-child(2) > div:first-child svg {
-  color: var(--foreground);
-}
-
-footer {
-  border-top-color: color-mix(in oklab, var(--case-blue) 45%, var(--border));
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .btn-ghost-neon:hover {
-    background-color: color-mix(in oklab, var(--case-blue) 16%, var(--background));
-  }
-}
