@@ -13,6 +13,12 @@ import ghostInterior from "@/assets/ghost-studio-interior.jpg";
 import ghostSide from "@/assets/ghost-studio-side.jpg";
 import ghostBottom from "@/assets/ghost-studio-bottom.jpg";
 
+import blueGhostRear from "@/assets/ghost-blue-rear.webp";
+import blueGhostAngle from "@/assets/ghost-blue-angle.webp";
+import blueGhostInterior from "@/assets/ghost-blue-interior.webp";
+import blueGhostLow from "@/assets/ghost-blue-low.webp";
+import blueGhostDetail from "@/assets/ghost-blue-detail.webp";
+
 const titanPhotos = [
   { src: rear, label: "Rear view" },
   { src: angle, label: "Three-quarter view" },
@@ -29,10 +35,26 @@ const ghostPhotos = [
   { src: ghostBottom, label: "Edge detail" },
 ];
 
-export function ProductGallery({ name, image, color }: { name: string; image: string; color: string }) {
+const blueGhostPhotos = [
+  { src: blueGhostRear, label: "Rear view" },
+  { src: blueGhostAngle, label: "Three-quarter view" },
+  { src: blueGhostInterior, label: "Interior view" },
+  { src: blueGhostLow, label: "Low rear view" },
+  { src: blueGhostDetail, label: "Camera opening detail" },
+];
+
+type GalleryProps = { name: string; image: string; color: string };
+
+export function ProductGallery(props: GalleryProps) {
+  return <GalleryViews key={`${props.name}-${props.color}`} {...props} />;
+}
+
+function GalleryViews({ name, image, color }: GalleryProps) {
   const [index, setIndex] = useState(0);
   const [zoomed, setZoomed] = useState(false);
-  const photos = name === "Titan" ? titanPhotos : name === "Ghost" ? ghostPhotos : [{ src: image, label: "Product view" }];
+  const hasBluePhotos = name === "Ghost" && color === "Blue";
+  const picturedColor = hasBluePhotos ? "Blue" : "Black";
+  const photos = name === "Titan" ? titanPhotos : name === "Ghost" ? (hasBluePhotos ? blueGhostPhotos : ghostPhotos) : [{ src: image, label: "Product view" }];
   const photo = photos[index] ?? photos[0];
   if (!photo) return null;
   const step = (direction: number) => {
@@ -53,7 +75,7 @@ export function ProductGallery({ name, image, color }: { name: string; image: st
         <div className="relative overflow-hidden rounded-lg">
           <DialogTrigger asChild>
             <Button variant="ghost" aria-label={`Expand ${name} photo`} className="block h-auto w-full overflow-hidden rounded-lg p-0 hover:bg-transparent">
-              <img src={photo.src} alt={`Vantis ${name} in Black — ${photo.label}`} className="aspect-square w-full object-contain" />
+              <img src={photo.src} alt={`Vantis ${name} in ${picturedColor} — ${photo.label}`} className="aspect-square w-full object-contain" />
               <span className="absolute bottom-4 right-4 rounded-full bg-background/90 p-3 text-foreground"><Expand className="h-4 w-4" /></span>
             </Button>
           </DialogTrigger>
@@ -63,9 +85,9 @@ export function ProductGallery({ name, image, color }: { name: string; image: st
           if (event.key === "ArrowRight") { event.preventDefault(); step(1); }
         }}>
           <DialogTitle className="sr-only">Vantis {name} photo gallery</DialogTitle>
-          <DialogDescription className="sr-only">Black case — {photo.label}</DialogDescription>
+          <DialogDescription className="sr-only">{picturedColor} case — {photo.label}</DialogDescription>
           <div className="max-h-[72dvh] overflow-auto rounded-lg">
-            <img src={photo.src} alt={`Vantis ${name} in Black — ${photo.label}`} className={zoomed ? "w-[1536px] max-w-none" : "mx-auto max-h-[72dvh] w-full object-contain"} />
+            <img src={photo.src} alt={`Vantis ${name} in ${picturedColor} — ${photo.label}`} className={zoomed ? "w-[1536px] max-w-none" : "mx-auto max-h-[72dvh] w-full object-contain"} />
           </div>
           <div className="flex items-center justify-between gap-3">
             <p className="text-sm text-muted-foreground">{photo.label}</p>
@@ -84,10 +106,10 @@ export function ProductGallery({ name, image, color }: { name: string; image: st
         </div>
       )}
       <div className="mt-4 flex items-center justify-between gap-3">
-        <p className="text-sm text-muted-foreground">Black <span className="mx-2">/</span> {photo.label}</p>
+        <p className="text-sm text-muted-foreground">{picturedColor} <span className="mx-2">/</span> {photo.label}</p>
         {arrows()}
       </div>
-      {color === "Blue" && <p className="mt-3 text-xs text-muted-foreground">Blue photos are not available; pictured case is Black.</p>}
+      {color === "Blue" && !hasBluePhotos && <p className="mt-3 text-xs text-muted-foreground">Blue photos are not available; pictured case is Black.</p>}
     </div>
   );
 }
