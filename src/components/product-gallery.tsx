@@ -19,6 +19,12 @@ import blueGhostInterior from "@/assets/ghost-blue-interior.webp";
 import blueGhostLow from "@/assets/ghost-blue-low.webp";
 import blueGhostDetail from "@/assets/ghost-blue-detail.webp";
 
+import blueTitanSide from "@/assets/titan-blue-side.png";
+import blueTitanRear from "@/assets/titan-blue-rear.png";
+import blueTitanAngle from "@/assets/titan-blue-angle.png";
+import blueTitanLow from "@/assets/titan-blue-low.png";
+import blueTitanDetail from "@/assets/titan-blue-detail.png";
+
 const titanPhotos = [
   { src: rear, label: "Rear view" },
   { src: angle, label: "Three-quarter view" },
@@ -43,6 +49,14 @@ const blueGhostPhotos = [
   { src: blueGhostDetail, label: "Camera opening detail" },
 ];
 
+const blueTitanPhotos = [
+  { src: blueTitanRear, label: "Rear view" },
+  { src: blueTitanAngle, label: "Three-quarter view" },
+  { src: blueTitanLow, label: "Low rear view" },
+  { src: blueTitanSide, label: "Angled side view" },
+  { src: blueTitanDetail, label: "Lens guard detail" },
+];
+
 type GalleryProps = { name: string; image: string; color: string };
 
 export function ProductGallery(props: GalleryProps) {
@@ -52,9 +66,9 @@ export function ProductGallery(props: GalleryProps) {
 function GalleryViews({ name, image, color }: GalleryProps) {
   const [index, setIndex] = useState(0);
   const [zoomed, setZoomed] = useState(false);
-  const hasBluePhotos = name === "Ghost" && color === "Blue";
+  const hasBluePhotos = (name === "Ghost" || name === "Titan") && color === "Blue";
   const picturedColor = hasBluePhotos ? "Blue" : "Black";
-  const photos = name === "Titan" ? titanPhotos : name === "Ghost" ? (hasBluePhotos ? blueGhostPhotos : ghostPhotos) : [{ src: image, label: "Product view" }];
+  const photos = name === "Titan" ? (hasBluePhotos ? blueTitanPhotos : titanPhotos) : name === "Ghost" ? (hasBluePhotos ? blueGhostPhotos : ghostPhotos) : [{ src: image, label: "Product view" }];
   const photo = photos[index] ?? photos[0];
   if (!photo) return null;
   const step = (direction: number) => {
