@@ -25,6 +25,8 @@ export function nextBannerModel(current: string, random = Math.random): string {
 export const LOW_STOCK_LIMIT = 10;
 
 export function stockFor(slug: string, model: string, color: string): number {
+  // Reconcile the Blue Titan sale made before automatic stock tracking.
+  if (slug === "titan" && model === "iPhone 18 Pro" && color === "Blue") return 9;
   if (model === "iPhone 18 Pro Max" && color === "Black") {
     if (slug === "titan") return 12;
     if (slug === "ghost") return 9;
