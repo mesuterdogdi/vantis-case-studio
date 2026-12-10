@@ -4,14 +4,15 @@ import { Check, Minus, Plus, Truck, ShieldCheck, RotateCcw } from "lucide-react"
 import { Header, Footer, ProductCard, products, models, colors, formatPrice, freeShippingNote } from "@/components/site";
 import { Button } from "@/components/ui/button";
 import { ProductGallery } from "@/components/product-gallery";
-import { stockFor, isLowStock } from "@/lib/catalog";
+import { remainingStock, isLowStock } from "@/lib/catalog";
+import { getInventory } from "@/lib/checkout.functions";
 import { cart, useCart, sameLine } from "@/lib/cart";
 
 export const Route = createFileRoute("/shop/$slug")({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
     const product = products.find((p) => p.slug === params.slug);
     if (!product) throw notFound();
-    return { name: product.name, tagline: product.tagline };
+    return { name: product.name, tagline: product.tagline, inventory: await getInventory() };
   },
   head: ({ loaderData }) => {
     const title = loaderData ? `Vantis ${loaderData.name} — iPhone 18 & 17 Pro Cases` : "Case not found — Vantis";
@@ -41,6 +42,7 @@ export const Route = createFileRoute("/shop/$slug")({
 
 function ProductPage() {
   const { slug } = Route.useParams();
+  const { inventory } = Route.useLoaderData();
   const p = products.find((x) => x.slug === slug);
   const [model, setModel] = useState<string>(models[0]);
   const [color, setColor] = useState<string>(colors[0].name);
@@ -48,10 +50,10 @@ function ProductPage() {
   const [added, setAdded] = useState(false);
   const others = products.filter((x) => x.slug !== slug);
   if (!p) return null;
-  const stock = stockFor(p.slug, model, color);
-  const low = isLowStock(stock);
+  const stock = inventory === null ? null : remainingStock(inventory, p.slug, model, color);
+  const low = stock !== null && stock > 0 && isLowStock(stock);
   const inCart = useCart().find((i) => sameLine(i, { slug: p.slug, model, color }))?.qty ?? 0;
-  const avail = Math.max(0, stock - inCart);
+  const avail = Math.max(0, (stock ?? 0) - inCart);
   const q = Math.max(avail ? 1 : 0, Math.min(qty, avail));
 
   return (
@@ -95,13 +97,13 @@ function ProductPage() {
               <span className="w-6 text-center">{q}</span>
               <button onClick={() => setQty(Math.min(avail, q + 1))} disabled={q >= avail} className="disabled:opacity-40" aria-label="More"><Plus className="h-4 w-4" /></button>
             </div>
-            <button disabled={!avail} onClick={() => { cart.add({ slug: p.slug, model, color, qty: q }, stock); setQty(1); setAdded(true); setTimeout(() => setAdded(false), 2000); }} className="btn-neon flex-1 justify-center disabled:opacity-50">
-              {added ? <><Check className="h-4 w-4" /> Added</> : avail ? "Add to cart" : "All in your cart"}
+            <button disabled={!avail} onClick={() => { if (!avail || stock === null) return; cart.add({ slug: p.slug, model, color, qty: q }, stock); setQty(1); setAdded(true); setTimeout(() => setAdded(false), 2000); }} className="btn-neon flex-1 justify-center disabled:opacity-50">
+              {added ? <><Check className="h-4 w-4" /> Added</> : avail ? "Add to cart" : stock === null ? "Stock unavailable" : stock === 0 ? "Sold out" : "All in your cart"}
             </button>
           </div>
 
           <p className="mt-4 flex items-center gap-3 text-sm text-muted-foreground">
-            <span>{stock} in stock</span>
+            <span>{stock === null ? "Stock temporarily unavailable" : `${stock} in stock`}</span>
             {inCart > 0 && <Link to="/cart" className="text-primary hover:underline">{inCart} in your cart</Link>}
             {low && <span className="label rounded-full bg-primary/15 px-3 py-1 text-[0.6rem] text-primary">Only {stock} left</span>}
           </p>

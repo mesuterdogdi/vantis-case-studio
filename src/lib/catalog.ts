@@ -35,3 +35,11 @@ export function stockFor(slug: string, model: string, color: string): number {
 export function isLowStock(stock: number): boolean {
   return stock <= LOW_STOCK_LIMIT;
 }
+
+export function inventoryKey(slug: string, model: string, color: string): string {
+  return `stock_v1_${slug}_${model.replaceAll(" ", "-")}_${color}`;
+}
+
+export function remainingStock(sold: Record<string, number>, slug: string, model: string, color: string): number {
+  return Math.max(0, stockFor(slug, model, color) - (sold[inventoryKey(slug, model, color)] ?? 0));
+}

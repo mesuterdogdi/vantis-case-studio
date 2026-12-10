@@ -1,11 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Minus, Plus, Trash2, Truck, Lock } from "lucide-react";
 import { Header, Footer, products, formatPrice, freeShippingNote } from "@/components/site";
-import { stockFor, FREE_SHIPPING_THRESHOLD } from "@/lib/catalog";
+import { remainingStock, FREE_SHIPPING_THRESHOLD } from "@/lib/catalog";
 import { cart, useCart } from "@/lib/cart";
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { createCheckout } from "@/lib/checkout.functions";
+import { createCheckout, getInventory } from "@/lib/checkout.functions";
 
 export const Route = createFileRoute("/cart")({
   head: () => ({
@@ -18,11 +18,13 @@ export const Route = createFileRoute("/cart")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
+  loader: () => getInventory(),
   component: CartPage,
 });
 
 function CartPage() {
   const items = useCart();
+  const inventory = Route.useLoaderData();
   const lines = items.map((i) => ({ ...i, p: products.find((p) => p.slug === i.slug)! })).filter((l) => l.p);
   const subtotal = lines.reduce((s, l) => s + l.p.price * l.qty, 0);
   const count = lines.reduce((s, l) => s + l.qty, 0);
@@ -54,7 +56,7 @@ function CartPage() {
           <div className="mt-12 grid gap-10 lg:grid-cols-[1.5fr_1fr]">
             <ul className="space-y-4">
               {lines.map((l) => {
-                const stock = stockFor(l.slug, l.model, l.color);
+                const stock = inventory === null ? 0 : remainingStock(inventory, l.slug, l.model, l.color);
                 return (
                   <li key={`${l.slug}-${l.model}-${l.color}`} className="flex gap-5 rounded-[2rem] border border-border bg-card p-4 sm:p-5">
                     <img src={l.p.image} alt={`Vantis ${l.p.name}`} className="h-28 w-28 shrink-0 rounded-2xl object-cover" />
