@@ -95,7 +95,7 @@ export function HomeReviews() {
               “{review.text}”
             </blockquote>
             <div className="mt-7 border-t border-border pt-4">
-              <p className="text-sm font-semibold text-foreground">{review.reviewer} <span className="text-xs font-normal text-muted-foreground">(fictional reviewer)</span></p>
+              <p className="text-sm font-semibold text-foreground">{review.reviewer}</p>
               <p className="mt-2 font-display text-xs uppercase text-primary">Sample review · Vantis {review.product}</p>
             </div>
           </article>
