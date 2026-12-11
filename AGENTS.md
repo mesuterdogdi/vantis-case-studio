@@ -14,3 +14,4 @@
 - Keep site-wide motion in the browser-only SiteMotion enhancement and semantic stylesheet rules; respect reduced motion and leave existing artwork and controls usable without animation.
 - Keep original product photos accurate: label them as Black and disclose that Blue photos are not available instead of recoloring supplied assets.
 - Keep product-detail photography in ProductGallery, separate from storefront artwork, so studio views can be browsed and enlarged without replacing shared promotional images.
+- Keep homepage sample reviews in HomeReviews with explicit fictional labels and no buyer identities or verified-purchase claims, so examples cannot be mistaken for customer feedback.

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shield, Magnet, Layers, ArrowRight } from "lucide-react";
 import { Header, Footer, ProductCard, Marquee, products, mark } from "@/components/site";
 import heroBg from "@/assets/hero-bg.jpg";
+import { HomeReviews } from "@/components/home-reviews";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -97,6 +98,7 @@ function Index() {
           </Link>
         </div>
       </section>
+      <HomeReviews />
       <Footer />
     </div>
   );
