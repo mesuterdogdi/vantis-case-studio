@@ -1,66 +1,72 @@
-import { useState } from "react";
-import { Pause, Play, Quote, Star } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Quote, Star } from "lucide-react";
 
 const sampleReviews = [
   {
     product: "Titan",
     rating: 5,
-    title: "Feels solid without being a brick",
-    text: "honestly thought it would be way bulkier. the sides have a nice grip and the buttons still feel clicky. black looks really clean too.",
+    reviewer: "James G.",
+    title: "Good grip without excessive bulk",
+    text: "The textured sides make this easier to hold than my previous case. The buttons are responsive, and the black finish looks clean. A good balance between protection and size.",
   },
   {
     product: "Ghost",
     rating: 5,
-    title: "Simple, in a good way",
-    text: "wanted something that didn't make my phone feel huge. this is pretty much it. easy to get in and out of my pocket and i like the plain look.",
+    reviewer: "Priya M.",
+    title: "Slim case with a clean look",
+    text: "I wanted a simple case that would not add much bulk. The Ghost has a comfortable feel and slides into my pocket easily. Very pleased with the fit.",
   },
   {
     product: "Titan",
     rating: 5,
+    reviewer: "Michael R.",
     title: "A little thicker, but worth it",
-    text: "a bit thicker than my old case, which took a day to get used to. feels secure in my hand though. the removable camera guard is a nice touch.",
+    text: "This is thicker than the case I had before, but that was expected. The grip is noticeably better. I also appreciate being able to remove the camera guard when I do not need it.",
   },
   {
     product: "Ghost",
     rating: 5,
+    reviewer: "Angela B.",
     title: "Exactly what I was looking for",
-    text: "I prefer understated cases, and the Ghost fits that perfectly. It doesn't distract from the phone and feels comfortable to hold. Very happy with the look.",
+    text: "The design is understated and the edges feel comfortable in my hand. I prefer a case without a lot of decoration, so this was a good choice for me.",
   },
   {
     product: "Titan",
     rating: 5,
-    title: "OK this one's staying",
-    text: "I'm picky about buttons lol. These actually feel good!! Love the grip on the sides. Definitely keeping this one on my phone.",
+    reviewer: "Daniel K.",
+    title: "Responsive buttons and a secure fit",
+    text: "The button feel was the first thing I checked. No issues there. The case fits snugly, and I like the texture along the sides. Overall, a solid choice.",
   },
   {
     product: "Ghost",
     rating: 5,
-    title: "No complaints",
-    text: "Clean look. Good fit. Not too thick. That's really all I wanted in a case.",
+    reviewer: "Sofia L.",
+    title: "Simple and well fitted",
+    text: "Clean appearance, comfortable edges, and not too thick. It does exactly what I wanted from an everyday case. Five stars.",
   },
   {
     product: "Titan",
     rating: 5,
-    title: "The details make it",
-    text: "The textured sides are my favorite part. I was a little unsure about the camera guard at first, but being able to take it off is useful. Nicely thought out.",
+    reviewer: "Marcus T.",
+    title: "Thoughtful details",
+    text: "My favorite feature is the textured grip. The removable camera guard is useful as well. It feels like the small details received some attention, rather than just the appearance.",
   },
   {
     product: "Ghost",
     rating: 5,
-    title: "low key love it",
-    text: "not usually a case person but this doesn't feel like too much. black goes with everything. nothing flashy, just looks good tbh",
+    reviewer: "Emily C.",
+    title: "Comfortable for everyday use",
+    text: "I usually avoid larger cases, and this one feels just right. The black color is easy to pair with anything. Happy with how it looks and feels.",
   },
   {
     product: "Titan",
     rating: 5,
+    reviewer: "Aisha W.",
     title: "Solid everyday choice",
-    text: "Wanted a case with a bit more grip than my last one. This feels reassuring without looking over the top. The finish is better than I expected.",
+    text: "I was looking for better grip without an overly rugged look. This strikes a nice balance. The finish feels good, and the case is comfortable to hold for longer periods.",
   },
 ] as const;
 
 export function HomeReviews() {
-  const [paused, setPaused] = useState(false);
   return (
     <section aria-labelledby="home-reviews-title" className="mt-24">
       <div className="mx-auto max-w-[96rem] px-6 lg:px-12">
@@ -68,17 +74,9 @@ export function HomeReviews() {
         <h2 id="home-reviews-title" className="text-4xl text-foreground md:text-5xl">
           Case <span className="text-primary">reviews</span>
         </h2>
-        <div className="flex items-center gap-4">
-          <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
-            Sample reviews — fictional examples, not customer feedback.
-          </p>
-          <Button variant="outline" size="icon" onClick={() => setPaused((value) => !value)} aria-label={paused ? "Play reviews" : "Pause reviews"} aria-pressed={paused} title={paused ? "Play reviews" : "Pause reviews"} className="review-motion-control shrink-0">
-            {paused ? <Play /> : <Pause />}
-          </Button>
-        </div>
       </div>
       </div>
-      <div className="review-scroll mt-8 overflow-hidden py-2" data-paused={paused}>
+      <div className="review-scroll mt-8 overflow-hidden py-2" tabIndex={0} role="group" aria-label="Sample reviews">
       <div className="review-track flex w-max">
       {[0, 1].map((copy) => (
       <div key={copy} aria-hidden={copy === 1 ? true : undefined} className={`review-group flex gap-5 pr-5 ${copy === 1 ? "review-duplicate" : ""}`}>
@@ -96,9 +94,10 @@ export function HomeReviews() {
             <blockquote className="mt-4 flex-1 text-sm leading-7 text-muted-foreground">
               “{review.text}”
             </blockquote>
-            <p className="mt-7 border-t border-border pt-4 font-display text-xs uppercase text-primary">
-              Sample review · Vantis {review.product}
-            </p>
+            <div className="mt-7 border-t border-border pt-4">
+              <p className="text-sm font-semibold text-foreground">{review.reviewer} <span className="text-xs font-normal text-muted-foreground">(fictional reviewer)</span></p>
+              <p className="mt-2 font-display text-xs uppercase text-primary">Sample review · Vantis {review.product}</p>
+            </div>
           </article>
         ))}
       </div>
