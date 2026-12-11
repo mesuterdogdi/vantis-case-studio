@@ -156,6 +156,23 @@
   background: linear-gradient(to bottom, var(--background), transparent 12rem);
 }
 
+@keyframes review-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.review-track { animation: review-scroll 110s linear infinite; }
+.review-scroll[data-paused="true"] .review-track,
+.review-scroll:hover .review-track,
+.review-scroll:focus-within .review-track { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .review-track { animation: none; width: auto; }
+  .review-scroll { overflow-x: auto; }
+  .review-duplicate, .review-motion-control { display: none; }
+  .review-group { padding-left: 1.5rem; padding-right: 1.5rem; }
+}
+
 /* Motion changes only presentation; existing artwork and layout stay intact. */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }

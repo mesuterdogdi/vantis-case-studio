@@ -89,6 +89,8 @@ function Index() {
         </div>
       </section>
 
+      <HomeReviews />
+
       <section className="mx-auto mt-24 max-w-[96rem] px-6 lg:px-12">
         <div className="relative overflow-hidden rounded-[2.5rem] bg-primary px-8 py-20 text-center text-primary-foreground">
           <img src={mark.url} alt="" className="animate-floaty pointer-events-none absolute -right-10 -top-10 h-64 w-64 opacity-20 brightness-0" />
@@ -98,7 +100,6 @@ function Index() {
           </Link>
         </div>
       </section>
-      <HomeReviews />
       <Footer />
     </div>
   );

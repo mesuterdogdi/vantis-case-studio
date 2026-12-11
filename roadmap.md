@@ -1,4 +1,5 @@
 # Tasks
+- [x] Expand sample reviews to nine five-star examples, scroll them above the closing banner, and check desktop, mobile, pause, and reduced motion.
 - [x] Set Ghost to $15.99 in the storefront and cart.
 - [x] Set Ghost’s Stripe checkout price to $15.99 using the supplied Stripe Price ID.
 - [x] Create reference-based Titan studio photos and add a browsable, expandable product gallery; verify desktop and mobile.
