@@ -21,7 +21,7 @@ function Shop() {
   return (
     <div className="min-h-screen overflow-x-hidden">
       <Header />
-      <section className="mx-auto flex max-w-[96rem] flex-col justify-between gap-6 px-6 pb-12 pt-16 md:flex-row md:items-end">
+      <section className="mx-auto flex max-w-[96rem] flex-col justify-between gap-6 px-6 pb-6 pt-10 max-md:text-center max-md:items-center md:pb-12 md:pt-16 md:flex-row md:items-end">
         <div>
           <p className="label text-xs text-primary">The case collection</p>
           <h1 className="mt-4 text-5xl text-foreground md:text-7xl">Vantis <span className="text-primary">cases.</span></h1>
@@ -30,7 +30,7 @@ function Shop() {
         <p className="flex shrink-0 items-center gap-2 text-sm text-muted-foreground"><Truck className="h-5 w-5 text-primary" /> Free shipping on orders over $40</p>
       </section>
       <Marquee rotateModels items={["Built better", "MagSafe compatible"]} />
-      <section className="mx-auto max-w-[96rem] px-6 lg:px-12 pt-12">
+      <section className="mx-auto max-w-[96rem] px-6 lg:px-12 pt-6 md:pt-12">
         <div className="grid gap-12 md:grid-cols-2 md:gap-10">
           {products.map((p) => (
             <article key={p.slug} className="group min-w-0">
@@ -56,10 +56,10 @@ function Shop() {
                   <p className="label text-[0.65rem] text-primary">{p.slug === "titan" ? "Maximum protection" : "Slim everyday protection"}</p>
                   <div className="flex gap-2" aria-label="Available colors">{colors.map((c) => <span key={c.name} title={c.name} className={`h-4 w-4 rounded-full ring-1 ring-border ${c.swatch}`} />)}</div>
                 </div>
-                <div className="mt-3 flex items-center justify-between gap-4"><h2 className="text-4xl text-foreground">Vantis {p.name}</h2><p className="text-xl font-semibold">{formatPrice(p.price)}</p></div>
+                <div className="mt-3 flex items-center justify-between gap-4"><h2 className="text-[min(8vw,2.25rem)] md:text-4xl text-foreground">Vantis {p.name}</h2><p className="text-xl font-semibold">{formatPrice(p.price)}</p></div>
                 <p className="mt-3 text-sm text-muted-foreground">{p.tagline}</p>
                 <p className="mt-4 border-t border-border pt-4 text-xs leading-relaxed text-muted-foreground">iPhone 18 & 17 · Pro / Pro Max <span className="mx-2">/</span> Black or Blue</p>
-                <Button asChild className="mt-6 h-11 rounded-full px-6"><Link to="/shop/$slug" params={{ slug: p.slug }}>Choose your case <ArrowRight /></Link></Button>
+                <Button asChild className="mt-6 max-md:w-full h-11 rounded-full px-6"><Link to="/shop/$slug" params={{ slug: p.slug }}>Choose your case <ArrowRight /></Link></Button>
               </div>
             </article>
           ))}

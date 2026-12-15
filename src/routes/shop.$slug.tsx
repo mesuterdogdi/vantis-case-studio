@@ -59,21 +59,21 @@ function ProductPage() {
   return (
     <div className="min-h-screen overflow-x-hidden">
       <Header />
-      <section className="relative mx-auto grid max-w-[96rem] gap-12 px-6 py-16 md:grid-cols-2">
+      <section className="relative mx-auto grid grid-cols-1 max-w-[96rem] gap-7 px-6 py-8 md:gap-12 md:py-16 md:grid-cols-2">
         <div className="glow-blob animate-glow pointer-events-none absolute left-0 top-20 h-96 w-96" />
         <ProductGallery key={p.slug} name={p.name} image={p.image} color={color} />
-        <div className="animate-rise relative">
+        <div className="animate-rise relative min-w-0 max-md:text-center">
           <Link to="/shop" className="label text-[0.65rem] text-muted-foreground hover:text-primary">← All cases</Link>
-          <h1 className="mt-4 text-6xl text-foreground md:text-7xl">Vantis <span className="text-primary">{p.name}</span></h1>
+          <h1 className="mt-4 text-[min(11vw,3.75rem)] text-foreground md:text-7xl">Vantis <span className="text-primary">{p.name}</span></h1>
           <p className="mt-4 text-lg text-muted-foreground">{p.tagline}</p>
           <p className="label mt-6 text-3xl text-foreground">{formatPrice(p.price * q)}</p>
-          <p className="mt-2 flex items-center gap-2 text-xs text-muted-foreground"><Truck className="h-4 w-4 shrink-0 text-primary" /> {freeShippingNote(p.price * q)}</p>
+          <p className="mt-2 flex max-md:justify-center items-center gap-2 text-xs text-muted-foreground"><Truck className="h-4 w-4 shrink-0 text-primary" /> {freeShippingNote(p.price * q)}</p>
 
           <div className="mt-10">
             <p className="label text-[0.65rem] text-muted-foreground">Model</p>
-            <div className="mt-3 flex flex-wrap gap-3">
+            <div className="mt-3 grid grid-cols-2 gap-2 md:flex md:flex-wrap md:gap-3">
               {models.map((m) => (
-                <Button variant="outline" aria-pressed={model === m} key={m} onClick={() => { setModel(m); setQty(1); }} className={`h-auto rounded-full border px-5 py-3 text-sm transition-colors ${model === m ? "border-primary text-primary" : "border-border text-muted-foreground"}`}>
+                <Button variant="outline" aria-pressed={model === m} key={m} onClick={() => { setModel(m); setQty(1); }} className={`h-auto rounded-full border max-md:whitespace-normal px-1 md:px-5 py-3 text-sm transition-colors ${model === m ? "border-primary text-primary" : "border-border text-muted-foreground"}`}>
                   {m}
                 </Button>
               ))}
@@ -82,7 +82,7 @@ function ProductPage() {
 
           <div className="mt-8">
             <p className="label text-[0.65rem] text-muted-foreground">Color — <span className="text-foreground">{color}</span></p>
-            <div className="mt-3 flex gap-3">
+            <div className="mt-3 flex max-md:justify-center gap-3">
               {colors.map((c) => (
                 <Button variant="outline" aria-pressed={color === c.name} key={c.name} onClick={() => { setColor(c.name); setQty(1); }} aria-label={c.name} className={`h-11 w-11 rounded-full border-2 p-1 ${color === c.name ? "border-primary" : "border-border"}`}>
                   <span className={`block h-full w-full rounded-full ${c.swatch} ring-1 ring-border`} />
@@ -91,18 +91,18 @@ function ProductPage() {
             </div>
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center gap-4">
+          <div className="mt-10 flex flex-wrap max-md:justify-center max-sm:flex-col items-center gap-4">
             <div className="flex items-center gap-4 rounded-full bg-secondary px-4 py-3">
               <button onClick={() => setQty(Math.max(1, q - 1))} aria-label="Less"><Minus className="h-4 w-4" /></button>
               <span className="w-6 text-center">{q}</span>
               <button onClick={() => setQty(Math.min(avail, q + 1))} disabled={q >= avail} className="disabled:opacity-40" aria-label="More"><Plus className="h-4 w-4" /></button>
             </div>
-            <button disabled={!avail} onClick={() => { if (!avail || stock === null) return; cart.add({ slug: p.slug, model, color, qty: q }, stock); setQty(1); setAdded(true); setTimeout(() => setAdded(false), 2000); }} className="btn-neon flex-1 justify-center disabled:opacity-50">
+            <button disabled={!avail} onClick={() => { if (!avail || stock === null) return; cart.add({ slug: p.slug, model, color, qty: q }, stock); setQty(1); setAdded(true); setTimeout(() => setAdded(false), 2000); }} className="btn-neon max-sm:w-full sm:flex-1 justify-center disabled:opacity-50">
               {added ? <><Check className="h-4 w-4" /> Added</> : avail ? "Add to cart" : stock === null ? "Stock unavailable" : stock === 0 ? "Sold out" : "All in your cart"}
             </button>
           </div>
 
-          <p className="mt-4 flex items-center gap-3 text-sm text-muted-foreground">
+          <p className="mt-4 flex flex-wrap max-md:justify-center items-center gap-3 text-sm text-muted-foreground">
             <span>{stock === null ? "Stock temporarily unavailable" : `${stock} in stock`}</span>
             {inCart > 0 && <Link to="/cart" className="text-primary hover:underline">{inCart} in your cart</Link>}
             {low && <span className="label rounded-full bg-primary/15 px-3 py-1 text-[0.6rem] text-primary">Only {stock} left</span>}
@@ -112,7 +112,7 @@ function ProductPage() {
             {[[Truck, "Fast shipping"], [ShieldCheck, "Lifetime warranty"], [RotateCcw, "30-day returns"]].map(([I, t]) => {
               const Icon = I as typeof Truck;
               return (
-                <div key={t as string} className="rounded-2xl bg-card p-4">
+                <div key={t as string} className="rounded-2xl bg-card px-1 py-4 sm:px-4">
                   <Icon className="mx-auto mb-2 h-5 w-5 text-primary" />{t as string}
                 </div>
               );
@@ -120,7 +120,7 @@ function ProductPage() {
           </div>
 
           <p className="mt-10 text-muted-foreground">{p.description}</p>
-          <div className="mt-8 space-y-3">
+          <div className="mt-8 space-y-3 text-left">
             {p.features.map(([t, d]) => (
               <div key={t} className="flex gap-4 rounded-2xl bg-card p-5">
                 <Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
@@ -135,7 +135,7 @@ function ProductPage() {
       </section>
 
       <section className="mx-auto max-w-[96rem] px-6 lg:px-12 pt-16">
-        <h2 className="text-4xl text-foreground">You might also like</h2>
+        <h2 className="text-4xl max-md:text-center max-md:text-balance text-foreground">You might also like</h2>
         <div className="mt-8 grid gap-8 md:grid-cols-2">
           {others.map((o) => <ProductCard key={o.slug} p={o} />)}
         </div>

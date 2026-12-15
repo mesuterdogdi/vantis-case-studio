@@ -21,7 +21,7 @@ export const Route = createFileRoute("/contact")({
   component: Contact,
 });
 
-const field = "w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-primary";
+const field = "w-full rounded-xl border border-border bg-background px-4 py-3 text-base md:text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-1 focus:ring-primary";
 const topics = ["General question", "Choosing a case", "Order & delivery", "Wholesale & partnerships"];
 
 function Contact() {
@@ -47,27 +47,27 @@ function Contact() {
     <div className="min-h-screen overflow-x-hidden">
       <Header />
       <main className="mx-auto max-w-[96rem] px-6 lg:px-12 pb-8 pt-16 md:pt-24">
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <div>
-            <p className="label text-xs text-primary">Vantis / Contact</p>
-            <h1 className="mt-5 text-6xl text-foreground md:text-7xl">Let's<br /><span className="text-primary">talk.</span></h1>
-            <p className="mt-6 max-w-md leading-relaxed text-muted-foreground">Big question, small detail, or a new idea. Whatever's on your mind, we'd love to hear it.</p>
+            <p className="label text-xs max-md:text-center text-primary">Vantis / Contact</p>
+            <h1 className="mt-5 max-md:text-center text-6xl text-foreground md:text-7xl">Let's<br /><span className="text-primary">talk.</span></h1>
+            <p className="mt-6 max-md:text-center max-md:mx-auto max-w-md leading-relaxed text-muted-foreground">Big question, small detail, or a new idea. Whatever's on your mind, we'd love to hear it.</p>
             <div className="mt-10 space-y-6 border-t border-border pt-8">
               <div className="flex gap-4"><ShieldCheck className="mt-1 h-5 w-5 shrink-0 text-primary" /><div><p className="font-semibold">Find your fit</p><p className="mt-1 text-sm leading-relaxed text-muted-foreground">Titan or Ghost? Let's find the right case for your everyday.</p></div></div>
               <div className="flex gap-4"><Truck className="mt-1 h-5 w-5 shrink-0 text-primary" /><div><p className="font-semibold">Order questions</p><p className="mt-1 text-sm leading-relaxed text-muted-foreground">A question about your order? Include your order number if you have one.</p></div></div>
               <div className="flex gap-4"><MessageCircle className="mt-1 h-5 w-5 shrink-0 text-primary" /><div><p className="font-semibold">Something else?</p><p className="mt-1 text-sm leading-relaxed text-muted-foreground">Feedback, collaborations, or a simple hello. We're all ears.</p></div></div>
             </div>
-            <img src={mark.url} alt="" className="mt-10 h-12 w-12 object-contain" />
+            <img src={mark.url} alt="" className="mt-10 max-md:mx-auto h-12 w-12 object-contain" />
           </div>
 
-          <div className="min-w-0 rounded-[2rem] border border-border bg-card p-6 sm:p-8">
+          <div className="min-w-0 rounded-[2rem] border border-border bg-card p-4 sm:p-8">
             {sent ? (
               <div role="status" aria-live="polite" className="animate-rise flex min-h-[550px] flex-col items-center justify-center text-center">
                 <span className="mb-8 flex h-16 w-16 items-center justify-center rounded-full border border-primary/30 bg-primary/10 text-primary"><Check className="h-8 w-8" /></span>
                 <p className="label text-xs text-primary">A little hello goes a long way</p>
-                <h2 className="mt-5 text-4xl leading-tight sm:text-5xl">Thanks{name.trim() ? `, ${name.trim().split(/\s+/)[0]}` : ""}!</h2>
+                <h2 className="mt-5 [overflow-wrap:anywhere] text-4xl leading-tight sm:text-5xl">Thanks{name.trim() ? `, ${name.trim().split(/\s+/)[0]}` : ""}!</h2>
                 <p className="mt-5 max-w-sm leading-relaxed text-muted-foreground">Thank you for your message and for being part of Vantis. We appreciate you taking the time to reach out.</p>
-                <Button asChild className="btn-neon mt-8 h-auto"><Link to="/shop">Explore the cases <ArrowRight /></Link></Button>
+                <Button asChild className="btn-neon mt-8 h-auto max-sm:whitespace-normal max-sm:px-3"><Link to="/shop">Explore the cases <ArrowRight /></Link></Button>
                 <Button variant="link" className="mt-3" onClick={resetForm}>Write another message</Button>
               </div>
             ) : (
@@ -94,8 +94,8 @@ function Contact() {
                 finally { setSending(false); }
               }}>
                 <input type="text" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
-                <div className="mb-7"><h2 className="text-3xl">Drop us a line.</h2><p className="mt-3 text-sm text-muted-foreground">Good conversations start with a hello.</p></div>
-                <div className="grid gap-5 sm:grid-cols-2">
+                <div className="mb-7 max-md:text-center"><h2 className="text-3xl">Drop us a line.</h2><p className="mt-3 text-sm text-muted-foreground">Good conversations start with a hello.</p></div>
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div className="space-y-2"><label htmlFor="contact-name" className="text-sm font-medium">Your name <span className="text-primary">*</span></label><input id="contact-name" name="name" required autoComplete="name" maxLength={80} placeholder="Your name" className={field} value={name} onChange={(e) => setName(e.target.value)} /></div>
                   <div className="space-y-2"><label htmlFor="contact-email" className="text-sm font-medium">Email <span className="text-primary">*</span></label><input id="contact-email" name="email" required type="email" autoComplete="email" placeholder="you@example.com" className={field} /></div>
                 </div>
@@ -113,8 +113,8 @@ function Contact() {
           </div>
         </div>
 
-        <section className="mt-20 grid gap-8 border-t border-border pt-12 md:grid-cols-[0.9fr_1.1fr] md:gap-20">
-          <div><p className="label text-xs text-primary">Quick answers</p><h2 className="mt-4 text-4xl">Wondering<br />about something?</h2></div>
+        <section className="mt-20 grid grid-cols-1 max-md:[&>div:first-child]:text-center gap-8 border-t border-border pt-12 md:grid-cols-[0.9fr_1.1fr] md:gap-20">
+          <div><p className="label text-xs text-primary">Quick answers</p><h2 className="mt-4 text-[min(11vw,2.25rem)] md:text-4xl">Wondering<br />about something?</h2></div>
           <Accordion type="single" collapsible className="contact-faq">
             <AccordionItem value="cases"><AccordionTrigger>What's the difference between Titan and Ghost?</AccordionTrigger><AccordionContent className="leading-relaxed text-muted-foreground">Titan is the rugged option, with a reinforced frame, raised edges, MagSafe magnets, and a detachable lens guard. Ghost has a slimmer hybrid shell without a detachable lens guard.<Button asChild variant="link" className="mt-2 px-0"><Link to="/shop">Compare the cases <ArrowRight /></Link></Button></AccordionContent></AccordionItem>
             <AccordionItem value="models"><AccordionTrigger>Will a Vantis case fit my phone?</AccordionTrigger><AccordionContent className="leading-relaxed text-muted-foreground">Both cases are available for {models.join(", ")}, in Black and Blue. Pick your exact phone model on the case page.</AccordionContent></AccordionItem>

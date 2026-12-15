@@ -71,7 +71,7 @@ export function HomeReviews() {
     <section aria-labelledby="home-reviews-title" className="mt-24">
       <div className="mx-auto max-w-[96rem] px-6 lg:px-12">
       <div className="flex flex-wrap items-end justify-between gap-5 border-t border-border pt-12">
-        <h2 id="home-reviews-title" className="text-4xl text-foreground md:text-5xl">
+        <h2 id="home-reviews-title" className="max-md:w-full max-md:text-center text-[min(10vw,2.25rem)] text-foreground md:text-5xl">
           Case <span className="text-primary">reviews</span>
         </h2>
       </div>

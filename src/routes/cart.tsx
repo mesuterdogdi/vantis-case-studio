@@ -44,31 +44,31 @@ function CartPage() {
   return (
     <div className="min-h-screen overflow-x-hidden">
       <Header />
-      <main className="mx-auto max-w-[96rem] px-6 pb-16 pt-16 lg:px-12">
+      <main className="mx-auto max-w-[96rem] px-6 pb-16 pt-10 md:pt-16 max-md:[&>p]:text-center max-md:[&>h1]:text-center lg:px-12">
         <p className="label text-xs text-primary">Vantis / Cart</p>
-        <h1 className="mt-4 text-6xl text-foreground md:text-7xl">Your <span className="text-primary">cart.</span></h1>
+        <h1 className="mt-4 text-[min(13vw,3.75rem)] text-foreground md:text-7xl">Your <span className="text-primary">cart.</span></h1>
         {lines.length === 0 ? (
-          <div className="mt-12 rounded-[2rem] border border-border bg-card p-12 text-center">
+          <div className="mt-12 rounded-[2rem] border border-border bg-card py-12 px-4 sm:px-12 text-center">
             <p className="text-lg text-muted-foreground">Your cart is empty.</p>
             <Link to="/shop" className="btn-neon mt-6">Shop cases</Link>
           </div>
         ) : (
-          <div className="mt-12 grid gap-10 lg:grid-cols-[1.5fr_1fr]">
+          <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[1.5fr_1fr]">
             <ul className="space-y-4">
               {lines.map((l) => {
                 const stock = inventory === null ? 0 : remainingStock(inventory, l.slug, l.model, l.color);
                 return (
-                  <li key={`${l.slug}-${l.model}-${l.color}`} className="flex gap-5 rounded-[2rem] border border-border bg-card p-4 sm:p-5">
-                    <img src={l.p.image} alt={`Vantis ${l.p.name}`} className="h-28 w-28 shrink-0 rounded-2xl object-cover" />
-                    <div className="flex min-w-0 flex-1 flex-col justify-between gap-3">
-                      <div className="flex justify-between gap-3">
+                  <li key={`${l.slug}-${l.model}-${l.color}`} className="grid grid-cols-[4rem_minmax(0,1fr)] gap-3 sm:flex sm:gap-5 rounded-[2rem] border border-border bg-card p-4 sm:p-5">
+                    <img src={l.p.image} alt={`Vantis ${l.p.name}`} className="h-16 w-16 sm:h-28 sm:w-28 shrink-0 rounded-2xl object-cover" />
+                    <div className="contents sm:flex min-w-0 flex-1 flex-col justify-between gap-3">
+                      <div className="flex max-sm:flex-col justify-between gap-1 sm:gap-3">
                         <div className="min-w-0">
-                          <p className="text-xl font-display italic uppercase">Vantis {l.p.name}</p>
+                          <p className="text-base sm:text-xl font-display italic uppercase">Vantis {l.p.name}</p>
                           <p className="mt-1 text-sm text-muted-foreground">{l.model} · {l.color}</p>
                         </div>
-                        <p className="label shrink-0 text-foreground">{formatPrice(l.p.price * l.qty)}</p>
+                        <p className="label max-sm:text-sm shrink-0 text-foreground">{formatPrice(l.p.price * l.qty)}</p>
                       </div>
-                      <div className="flex items-center justify-between">
+                      <div className="col-span-2 flex items-center justify-between">
                         <div className="flex items-center gap-4 rounded-full bg-secondary px-4 py-2">
                           <button onClick={() => cart.setQty(l, l.qty - 1)} aria-label="Less"><Minus className="h-4 w-4" /></button>
                           <span className="w-6 text-center">{l.qty}</span>

@@ -130,10 +130,10 @@ export function Header() {
 export function Footer() {
   return (
     <footer className="mt-24 overflow-hidden border-t border-border">
-      <div className="mx-auto grid max-w-[96rem] gap-10 px-6 py-16 md:grid-cols-4">
-        <div className="md:col-span-2">
-          <img src={logo.url} alt="Vantis" className="h-7 w-auto" />
-          <p className="mt-4 max-w-xs text-sm text-muted-foreground">Phone cases that are built better. Tough, clean, made to last.</p>
+      <div className="mx-auto grid max-w-[96rem] grid-cols-2 gap-8 px-6 py-12 max-md:text-center md:grid-cols-4 md:gap-10 md:py-16">
+        <div className="col-span-2">
+          <img src={logo.url} alt="Vantis" className="h-7 w-auto max-md:mx-auto" />
+          <p className="mt-4 max-w-xs max-md:mx-auto text-sm text-muted-foreground">Phone cases that are built better. Tough, clean, made to last.</p>
         </div>
         <div className="space-y-3 text-sm">
           <p className="label text-[0.65rem] text-primary">Shop</p>
@@ -169,12 +169,12 @@ export function ProductCard({ p }: { p: Product }) {
         className="aspect-square w-full object-cover transition-transform duration-700 group-hover:scale-105"
         loading="lazy"
       />
-      <div className="glass absolute inset-x-4 bottom-4 flex items-center justify-between rounded-2xl px-5 py-4">
+      <div className="glass absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 rounded-2xl p-3 sm:inset-x-4 sm:bottom-4 sm:px-5 sm:py-4">
         <div>
-          <h3 className="text-2xl text-foreground">Vantis {p.name}</h3>
+          <h3 className="text-lg sm:text-2xl text-foreground">Vantis {p.name}</h3>
           <p className="mt-1 text-xs text-muted-foreground">{p.tagline}</p>
         </div>
-        <span className="label rounded-full bg-primary px-4 py-2 text-xs text-primary-foreground">{formatPrice(p.price)}</span>
+        <span className="label shrink-0 rounded-full bg-primary px-2 max-sm:tracking-wider sm:px-4 py-2 text-xs text-primary-foreground">{formatPrice(p.price)}</span>
       </div>
     </Link>
   );
