@@ -39,8 +39,9 @@ export const products = [
     image: ghost.url,
     tagline: "Slim hybrid. Serious protection.",
     description:
-      "Ghost is the slim one. A hybrid shell gives everyday protection in a profile that barely adds bulk.",
+      "Ghost is the slim one. A hybrid shell and built-in MagSafe magnets give everyday protection in a profile that barely adds bulk.",
     features: [
+      ["MagSafe compatible", "Snaps onto MagSafe chargers and mounts."],
       ["Shockproof", "Built to withstand drops and impacts."],
       ["Hybrid", "Strong style. Stronger protection."],
     ],

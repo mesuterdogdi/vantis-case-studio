@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowLeft, Check, Minus, Plus, Truck, ShieldCheck, RotateCcw } from "lucide-react";
+import { ArrowLeft, Check, Minus, Plus, Truck, Magnet, RotateCcw } from "lucide-react";
 import { Header, Footer, ProductCard, products, models, colors, formatPrice, freeShippingNote } from "@/components/site";
 import { Button } from "@/components/ui/button";
 import { ProductGallery } from "@/components/product-gallery";
@@ -111,7 +111,7 @@ function ProductPage() {
           </p>
 
           <div className="mt-8 grid grid-cols-3 gap-3 text-center text-xs text-muted-foreground">
-            {[[Truck, "Fast shipping"], [ShieldCheck, "Lifetime warranty"], [RotateCcw, "30-day returns"]].map(([I, t]) => {
+            {[[Truck, "Fast shipping"], [Magnet, "MagSafe compatible"], [RotateCcw, "7-day returns"]].map(([I, t]) => {
               const Icon = I as typeof Truck;
               return (
                 <div key={t as string} className="rounded-2xl bg-card px-1 py-4 sm:px-4">

@@ -161,7 +161,7 @@
   to { transform: translateX(-50%); }
 }
 
-.review-track { animation: review-scroll 110s linear infinite; }
+.review-track { animation: review-scroll 150s linear infinite; }
 .review-scroll[data-paused="true"] .review-track,
 .review-scroll:hover .review-track,
 .review-scroll:focus-within .review-track { animation-play-state: paused; }

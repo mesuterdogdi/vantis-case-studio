@@ -29,42 +29,10 @@ const sampleReviews = [
     title: "Exactly what I was looking for",
     text: "The design is understated and the edges feel comfortable in my hand. I prefer a case without a lot of decoration, so this was a good choice for me.",
   },
-  {
-    product: "Titan",
-    rating: 5,
-    reviewer: "Daniel K.",
-    title: "Responsive buttons and a secure fit",
-    text: "The button feel was the first thing I checked. No issues there. The case fits snugly, and I like the texture along the sides. Overall, a solid choice.",
-  },
-  {
-    product: "Ghost",
-    rating: 5,
-    reviewer: "Sofia L.",
-    title: "Simple and well fitted",
-    text: "Clean appearance, comfortable edges, and not too thick. It does exactly what I wanted from an everyday case. Five stars.",
-  },
-  {
-    product: "Titan",
-    rating: 5,
-    reviewer: "Marcus T.",
-    title: "Thoughtful details",
-    text: "My favorite feature is the textured grip. The removable camera guard is useful as well. It feels like the small details received some attention, rather than just the appearance.",
-  },
-  {
-    product: "Ghost",
-    rating: 5,
-    reviewer: "Emily C.",
-    title: "Comfortable for everyday use",
-    text: "I usually avoid larger cases, and this one feels just right. The black color is easy to pair with anything. Happy with how it looks and feels.",
-  },
-  {
-    product: "Titan",
-    rating: 5,
-    reviewer: "Aisha W.",
-    title: "Solid everyday choice",
-    text: "I was looking for better grip without an overly rugged look. This strikes a nice balance. The finish feels good, and the case is comfortable to hold for longer periods.",
-  },
 ] as const;
+
+// Repeated so the loop stays seamless on wide screens; must be an even number.
+const COPIES = [0, 1, 2, 3, 4, 5];
 
 export function HomeReviews() {
   return (
@@ -78,10 +46,10 @@ export function HomeReviews() {
       </div>
       <div className="review-scroll mt-8 overflow-hidden py-2" tabIndex={0} role="group" aria-label="Sample reviews">
       <div className="review-track flex w-max">
-      {[0, 1].map((copy) => (
-      <div key={copy} aria-hidden={copy === 1 ? true : undefined} className={`review-group flex gap-5 pr-5 ${copy === 1 ? "review-duplicate" : ""}`}>
+      {COPIES.map((copy) => (
+      <div key={copy} aria-hidden={copy > 0 ? true : undefined} className={`review-group flex gap-5 pr-5 ${copy > 0 ? "review-duplicate" : ""}`}>
         {sampleReviews.map((review) => (
-          <article key={review.title} className="flex w-[min(20rem,85vw)] shrink-0 flex-col rounded-2xl border border-border bg-card p-6">
+          <article key={review.title} className="flex w-[min(20rem,85vw)] md:w-96 shrink-0 flex-col rounded-2xl border border-border bg-card p-6">
             <div className="flex items-center justify-between gap-4">
               <div role="img" aria-label={`Sample rating: ${review.rating} out of 5 stars`} className="flex gap-1 text-primary">
                 {Array.from({ length: 5 }, (_, index) => (
