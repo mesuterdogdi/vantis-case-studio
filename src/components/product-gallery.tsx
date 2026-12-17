@@ -19,11 +19,11 @@ import blueGhostInterior from "@/assets/ghost-blue-interior.webp";
 import blueGhostLow from "@/assets/ghost-blue-low.webp";
 import blueGhostDetail from "@/assets/ghost-blue-detail.webp";
 
-import blueTitanSide from "@/assets/titan-blue-side.png";
-import blueTitanRear from "@/assets/titan-blue-rear.png";
-import blueTitanAngle from "@/assets/titan-blue-angle.png";
-import blueTitanLow from "@/assets/titan-blue-low.png";
-import blueTitanDetail from "@/assets/titan-blue-detail.png";
+import blueTitanSide from "@/assets/titan-blue-side.webp";
+import blueTitanRear from "@/assets/titan-blue-rear.webp";
+import blueTitanAngle from "@/assets/titan-blue-angle.webp";
+import blueTitanLow from "@/assets/titan-blue-low.webp";
+import blueTitanDetail from "@/assets/titan-blue-detail.webp";
 
 const titanPhotos = [
   { src: rear, label: "Rear view" },
@@ -56,6 +56,12 @@ const blueTitanPhotos = [
   { src: blueTitanSide, label: "Angled side view" },
   { src: blueTitanDetail, label: "Lens guard detail" },
 ];
+
+/** Rear studio photo matching the chosen color, for small previews such as the cart. */
+export function caseThumbnail(slug: string, color: string): string {
+  if (slug === "ghost") return color === "Blue" ? blueGhostRear : ghostRear;
+  return color === "Blue" ? blueTitanRear : rear;
+}
 
 type GalleryProps = { name: string; image: string; color: string };
 

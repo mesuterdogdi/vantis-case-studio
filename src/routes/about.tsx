@@ -42,7 +42,7 @@ function About() {
         </p>
       </section>
       <Marquee items={["Protection first", "Clean design", "Made to last"]} />
-      <section className="mx-auto grid max-w-[96rem] gap-6 px-6 py-14 max-md:text-center md:py-24 md:grid-cols-3">
+      <section className="mx-auto grid max-w-[96rem] gap-6 px-6 lg:px-12 py-14 max-md:text-center md:py-24 md:grid-cols-3">
         {values.map(([n, t, d]) => (
           <div key={n} className="rounded-[2rem] bg-card p-8">
             <p className="font-display text-5xl font-bold italic text-primary">{n}</p>
@@ -51,7 +51,7 @@ function About() {
           </div>
         ))}
       </section>
-      <section className="mx-auto grid max-w-[96rem] items-center gap-12 px-6 md:grid-cols-2">
+      <section className="mx-auto grid max-w-[96rem] items-center gap-12 px-6 lg:px-12 md:grid-cols-2">
         <img src={products[1].image} alt="Vantis Ghost case" className="rounded-[2.5rem]" loading="lazy" />
         <div>
           <h2 className="text-[min(11vw,3rem)] max-md:text-center md:text-5xl text-foreground">Designed for the <span className="text-primary">everyday.</span></h2>

@@ -1,15 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Menu, X, ShoppingBag } from "lucide-react";
+import { ArrowRight, Menu, X, ShoppingBag } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { Button } from "@/components/ui/button";
 import logoSrc from "@/assets/vantislogotype.png";
 const logo = { url: logoSrc };
 import markSrc from "@/assets/vantisV.png";
 const mark = { url: markSrc };
-import titanSrc from "@/assets/titanhero2good.png";
+import titanSrc from "@/assets/titanhero2good.webp";
 const titan = { url: titanSrc };
-import ghostSrc from "@/assets/ghosthero1.png";
+import ghostSrc from "@/assets/ghosthero1.webp";
 const ghost = { url: ghostSrc };
 import { formatPrice, models, nextBannerModel } from "@/lib/catalog";
 export { colors, formatPrice, FREE_SHIPPING_THRESHOLD, freeShippingNote, models } from "@/lib/catalog";
@@ -90,7 +90,7 @@ export function Header() {
   return (
     <header className="site-header sticky top-0 z-50 px-4 pt-4">
       <div className="glass mx-auto flex max-w-[96rem] items-center justify-between rounded-full px-6 py-3">
-        <Link to="/" aria-label="Vantis home">
+        <Link to="/" aria-label="Vantis home" className="py-2">
           <img src={logo.url} alt="Vantis" className="h-5 w-auto" />
         </Link>
         <nav className="hidden items-center gap-1 md:flex">
@@ -98,7 +98,7 @@ export function Header() {
             <Link
               key={n.to}
               to={n.to}
-              className="label rounded-full px-4 py-2 text-[0.65rem] text-muted-foreground transition-colors hover:text-foreground"
+              className="label rounded-full px-4 py-2 text-xs tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground"
               activeProps={{ className: "bg-secondary text-foreground" }}
               activeOptions={{ exact: n.to === "/" }}
             >
@@ -130,23 +130,23 @@ export function Header() {
 export function Footer() {
   return (
     <footer className="mt-24 overflow-hidden border-t border-border">
-      <div className="mx-auto grid max-w-[96rem] grid-cols-2 gap-8 px-6 py-12 max-md:text-center md:grid-cols-4 md:gap-10 md:py-16">
+      <div className="mx-auto grid max-w-[96rem] grid-cols-2 gap-8 px-6 lg:px-12 py-12 max-md:text-center md:grid-cols-4 md:gap-10 md:py-16">
         <div className="col-span-2">
           <img src={logo.url} alt="Vantis" className="h-7 w-auto max-md:mx-auto" />
           <p className="mt-4 max-w-xs max-md:mx-auto text-sm text-muted-foreground">Phone cases that are built better. Tough, clean, made to last.</p>
         </div>
-        <div className="space-y-3 text-sm">
-          <p className="label text-[0.65rem] text-primary">Shop</p>
+        <div className="space-y-1 text-sm">
+          <p className="label pb-1 text-xs text-primary">Shop</p>
           {products.map((p) => (
-            <Link key={p.slug} to="/shop/$slug" params={{ slug: p.slug }} className="block text-muted-foreground hover:text-foreground">
+            <Link key={p.slug} to="/shop/$slug" params={{ slug: p.slug }} className="block py-1.5 text-muted-foreground hover:text-foreground">
               Vantis {p.name}
             </Link>
           ))}
         </div>
-        <div className="space-y-3 text-sm">
-          <p className="label text-[0.65rem] text-primary">Company</p>
-          <Link to="/about" className="block text-muted-foreground hover:text-foreground">About</Link>
-          <Link to="/contact" className="block text-muted-foreground hover:text-foreground">Contact</Link>
+        <div className="space-y-1 text-sm">
+          <p className="label pb-1 text-xs text-primary">Company</p>
+          <Link to="/about" className="block py-1.5 text-muted-foreground hover:text-foreground">About</Link>
+          <Link to="/contact" className="block py-1.5 text-muted-foreground hover:text-foreground">Contact</Link>
         </div>
       </div>
       <p className="text-outline select-none text-center font-display text-[18vw] font-bold italic leading-none">VANTIS</p>
@@ -155,27 +155,38 @@ export function Footer() {
   );
 }
 
-export function ProductCard({ p }: { p: Product }) {
+export function ProductCard({ p, wide = false }: { p: Product; wide?: boolean }) {
   return (
     <Link
       to="/shop/$slug"
       params={{ slug: p.slug }}
       data-motion-tilt
-      className="group relative block overflow-hidden rounded-[2rem] bg-card transition-all duration-500 hover:-translate-y-2 hover:shadow-[var(--shadow-glow)]"
+      className={`group relative block overflow-hidden rounded-[2rem] bg-card transition-all duration-500 hover:-translate-y-2 hover:shadow-[var(--shadow-glow)] ${wide ? "md:grid md:grid-cols-2 md:items-center" : ""}`}
     >
-      <img
-        src={p.image}
-        alt={`Vantis ${p.name} phone case`}
-        className="aspect-square w-full object-cover transition-transform duration-700 group-hover:scale-105"
-        loading="lazy"
-      />
-      <div className="glass absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 rounded-2xl p-3 sm:inset-x-4 sm:bottom-4 sm:px-5 sm:py-4">
-        <div>
-          <h3 className="text-lg sm:text-2xl text-foreground">Vantis {p.name}</h3>
-          <p className="mt-1 text-xs text-muted-foreground">{p.tagline}</p>
-        </div>
-        <span className="label shrink-0 rounded-full bg-primary px-2 max-sm:tracking-wider sm:px-4 py-2 text-xs text-primary-foreground">{formatPrice(p.price)}</span>
+      <div className="overflow-hidden">
+        <img
+          src={p.image}
+          alt={`Vantis ${p.name} phone case`}
+          className="aspect-square w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          loading="lazy"
+        />
       </div>
+      {wide ? (
+        <div className="p-6 md:p-10 lg:p-16">
+          <h3 className="text-3xl text-foreground lg:text-5xl">Vantis <span className="text-primary">{p.name}</span></h3>
+          <p className="mt-4 text-muted-foreground lg:text-lg">{p.description}</p>
+          <p className="label mt-6 text-2xl tracking-normal text-foreground">{formatPrice(p.price)}</p>
+          <span className="btn-neon mt-8">View {p.name} <ArrowRight className="h-4 w-4" /></span>
+        </div>
+      ) : (
+        <div className="flex items-center justify-between gap-3 p-5 sm:px-8 sm:py-6">
+          <div>
+            <h3 className="text-xl text-foreground sm:text-2xl">Vantis {p.name}</h3>
+            <p className="mt-2 text-sm text-muted-foreground">{p.tagline}</p>
+          </div>
+          <span className="label shrink-0 rounded-full bg-primary px-4 py-2 text-sm tracking-normal text-primary-foreground">{formatPrice(p.price)}</span>
+        </div>
+      )}
     </Link>
   );
 }

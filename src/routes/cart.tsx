@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Minus, Plus, Trash2, Truck, Lock } from "lucide-react";
 import { Header, Footer, products, formatPrice, freeShippingNote } from "@/components/site";
+import { caseThumbnail } from "@/components/product-gallery";
 import { remainingStock, FREE_SHIPPING_THRESHOLD } from "@/lib/catalog";
 import { cart, useCart } from "@/lib/cart";
 import { useState } from "react";
@@ -59,22 +60,22 @@ function CartPage() {
                 const stock = inventory === null ? 0 : remainingStock(inventory, l.slug, l.model, l.color);
                 return (
                   <li key={`${l.slug}-${l.model}-${l.color}`} className="grid grid-cols-[4rem_minmax(0,1fr)] gap-3 sm:flex sm:gap-5 rounded-[2rem] border border-border bg-card p-4 sm:p-5">
-                    <img src={l.p.image} alt={`Vantis ${l.p.name}`} className="h-16 w-16 sm:h-28 sm:w-28 shrink-0 rounded-2xl object-cover" />
+                    <img src={caseThumbnail(l.slug, l.color)} alt={`Vantis ${l.p.name} in ${l.color}`} className="h-16 w-16 sm:h-28 sm:w-28 shrink-0 rounded-2xl object-cover" />
                     <div className="contents sm:flex min-w-0 flex-1 flex-col justify-between gap-3">
                       <div className="flex max-sm:flex-col justify-between gap-1 sm:gap-3">
                         <div className="min-w-0">
                           <p className="text-base sm:text-xl font-display italic uppercase">Vantis {l.p.name}</p>
                           <p className="mt-1 text-sm text-muted-foreground">{l.model} · {l.color}</p>
                         </div>
-                        <p className="label max-sm:text-sm shrink-0 text-foreground">{formatPrice(l.p.price * l.qty)}</p>
+                        <p className="label max-sm:text-sm tracking-normal shrink-0 text-foreground">{formatPrice(l.p.price * l.qty)}</p>
                       </div>
                       <div className="col-span-2 flex items-center justify-between">
-                        <div className="flex items-center gap-4 rounded-full bg-secondary px-4 py-2">
-                          <button onClick={() => cart.setQty(l, l.qty - 1)} aria-label="Less"><Minus className="h-4 w-4" /></button>
+                        <div className="flex items-center gap-1 rounded-full bg-secondary p-1">
+                          <button onClick={() => cart.setQty(l, l.qty - 1)} aria-label="Decrease quantity" className="grid h-10 w-10 place-items-center rounded-full"><Minus className="h-4 w-4" /></button>
                           <span className="w-6 text-center">{l.qty}</span>
-                          <button onClick={() => cart.setQty(l, Math.min(stock, l.qty + 1))} disabled={l.qty >= stock} className="disabled:opacity-40" aria-label="More"><Plus className="h-4 w-4" /></button>
+                          <button onClick={() => cart.setQty(l, Math.min(stock, l.qty + 1))} disabled={l.qty >= stock} aria-label="Increase quantity" className="grid h-10 w-10 place-items-center rounded-full disabled:opacity-40"><Plus className="h-4 w-4" /></button>
                         </div>
-                        <button onClick={() => cart.remove(l)} className="flex items-center gap-2 text-sm text-muted-foreground hover:text-destructive"><Trash2 className="h-4 w-4" /> Remove</button>
+                        <button onClick={() => cart.remove(l)} className="flex items-center gap-2 py-2.5 text-sm text-muted-foreground hover:text-destructive"><Trash2 className="h-4 w-4" /> Remove</button>
                       </div>
                     </div>
                   </li>
@@ -89,7 +90,7 @@ function CartPage() {
                 <div className="flex justify-between"><dt className="text-muted-foreground">Shipping</dt><dd>{subtotal >= FREE_SHIPPING_THRESHOLD ? "Free" : "$4.99"}</dd></div>
               </dl>
               <p className="mt-4 flex items-center gap-2 text-xs text-muted-foreground"><Truck className="h-4 w-4 shrink-0 text-primary" /> {freeShippingNote(subtotal)}</p>
-              <div className="mt-6 flex justify-between border-t border-border pt-6"><span className="label">Total</span><span className="label text-2xl text-primary">{formatPrice(subtotal + (subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : 4.99))}</span></div>
+              <div className="mt-6 flex justify-between border-t border-border pt-6"><span className="label">Total</span><span className="label text-2xl tracking-normal text-primary">{formatPrice(subtotal + (subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : 4.99))}</span></div>
               <button onClick={checkout} disabled={busy} className="btn-neon mt-6 w-full justify-center disabled:opacity-60"><Lock className="h-4 w-4" /> {busy ? "Opening secure checkout…" : "Checkout"}</button>
               {error && <p role="alert" className="mt-3 text-center text-sm text-destructive">{error}</p>}
               <p className="mt-3 text-center text-xs text-muted-foreground">Secure payment by Stripe. Card, Apple Pay and Google Pay accepted.</p>

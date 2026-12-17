@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Truck, Check } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Header, Footer, Marquee, products, colors, formatPrice } from "@/components/site";
 
 export const Route = createFileRoute("/shop/")({
@@ -21,7 +20,7 @@ function Shop() {
   return (
     <div className="min-h-screen overflow-x-hidden">
       <Header />
-      <section className="mx-auto flex max-w-[96rem] flex-col justify-between gap-6 px-6 pb-6 pt-10 max-md:text-center max-md:items-center md:pb-12 md:pt-16 md:flex-row md:items-end">
+      <section className="mx-auto flex max-w-[96rem] flex-col justify-between gap-6 px-6 lg:px-12 pb-6 pt-10 max-md:text-center max-md:items-center md:pb-12 md:pt-16 md:flex-row md:items-end">
         <div>
           <p className="label text-xs text-primary">The case collection</p>
           <h1 className="mt-4 text-5xl text-foreground md:text-7xl">Vantis <span className="text-primary">cases.</span></h1>
@@ -34,7 +33,7 @@ function Shop() {
         <div className="grid gap-12 md:grid-cols-2 md:gap-10">
           {products.map((p) => (
             <article key={p.slug} className="group min-w-0">
-              <Link to="/shop/$slug" params={{ slug: p.slug }} data-motion-tilt aria-label={`Explore Vantis ${p.name}`} className="relative block overflow-hidden rounded-lg bg-card">
+              <Link to="/shop/$slug" params={{ slug: p.slug }} data-motion-tilt aria-label={`Explore Vantis ${p.name}`} className="relative block overflow-hidden rounded-[2rem] bg-card">
                 <img src={p.image} alt={`Vantis ${p.name} in Black`} className="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-[1.05] motion-reduce:transform-none" />
                 <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-background via-background/80 to-background/10 p-6 md:p-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-within:opacity-100">
                   <p className="label text-xs text-primary md:text-sm">Features</p>
@@ -53,13 +52,13 @@ function Shop() {
               </Link>
               <div className="pt-6">
                 <div className="flex items-center justify-between gap-4">
-                  <p className="label text-[0.65rem] text-primary">{p.slug === "titan" ? "Maximum protection" : "Slim everyday protection"}</p>
-                  <div className="flex gap-2" aria-label="Available colors">{colors.map((c) => <span key={c.name} title={c.name} className={`h-4 w-4 rounded-full ring-1 ring-border ${c.swatch}`} />)}</div>
+                  <p className="label text-xs tracking-[0.12em] text-primary">{p.slug === "titan" ? "Maximum protection" : "Slim everyday protection"}</p>
+                  <div className="flex gap-2" aria-label="Available colors">{colors.map((c) => <span key={c.name} title={c.name} className={`h-5 w-5 rounded-full ring-1 ring-foreground/40 ${c.swatch}`} />)}</div>
                 </div>
                 <div className="mt-3 flex items-center justify-between gap-4"><h2 className="text-[min(8vw,2.25rem)] md:text-4xl text-foreground">Vantis {p.name}</h2><p className="text-xl font-semibold">{formatPrice(p.price)}</p></div>
                 <p className="mt-3 text-sm text-muted-foreground">{p.tagline}</p>
                 <p className="mt-4 border-t border-border pt-4 text-xs leading-relaxed text-muted-foreground">iPhone 18 & 17 · Pro / Pro Max <span className="mx-2">/</span> Black or Blue</p>
-                <Button asChild className="mt-6 max-md:w-full h-11 rounded-full px-6"><Link to="/shop/$slug" params={{ slug: p.slug }}>Choose your case <ArrowRight /></Link></Button>
+                <Link to="/shop/$slug" params={{ slug: p.slug }} className="btn-neon mt-6 justify-center max-md:w-full">Choose your case <ArrowRight className="h-4 w-4" /></Link>
               </div>
             </article>
           ))}
